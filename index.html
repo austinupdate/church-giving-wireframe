@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<title>SLBC Giving Page — Wireframe v2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --teal: #12B0DF;
+  --teal-dark: #038AA8;
+  --teal-light: #E8F8FC;
+  --black-overlay: rgba(0, 0, 0, 0.78);
+  --text: #666666;
+  --text-dark: #333333;
+  --text-muted: #999999;
+  --white: #FFFFFF;
+  --light-bg: #F7FAFB;
+  --border: #E0E0E0;
+  --radius: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Open Sans', Arial, sans-serif; background: var(--white); color: var(--text); line-height: 1.7; font-size: 14px; font-weight: 500; }
+h1, h2, h3, h4 { font-family: 'Montserrat', Helvetica, Arial, sans-serif; color: var(--text-dark); }
+
+/* Wireframe annotation badge */
+.annotation {
+  position: absolute; top: -10px; right: -10px;
+  background: #E53E3E; color: #fff; font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 10px; z-index: 10;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.section-note {
+  background: #FFF8E1; border-left: 3px solid #FFC107; padding: 12px 16px;
+  font-size: 12px; color: #5D4037; margin: 8px 0 16px; border-radius: 0 6px 6px 0;
+}
+.section-note strong { color: #E65100; }
+
+/* Header banner — matches SLBC's dark overlay style */
+.header-banner {
+  background: var(--black-overlay);
+  color: #fff; text-align: center; padding: 60px 24px 48px; position: relative;
+}
+.header-banner h1 { font-size: 36px; font-weight: 700; margin-bottom: 12px; color: #fff; }
+.header-banner p { font-size: 16px; opacity: 0.9; max-width: 600px; margin: 0 auto 24px; font-weight: 400; }
+
+/* Ghost button (SLBC style) */
+.btn-ghost {
+  display: inline-block; border: 2px solid var(--teal); color: var(--teal);
+  padding: 12px 32px; border-radius: 4px; font-family: 'Montserrat', sans-serif;
+  font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em;
+  text-decoration: none; transition: all 0.2s ease;
+}
+.btn-ghost:hover { background: var(--teal); color: #fff; }
+
+/* Solid teal button (for primary CTA) */
+.btn-solid {
+  display: inline-block; background: var(--teal); color: #fff;
+  padding: 14px 36px; border-radius: 4px; font-family: 'Montserrat', sans-serif;
+  font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em;
+  text-decoration: none; transition: all 0.2s ease; border: 2px solid var(--teal);
+}
+.btn-solid:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+
+/* Container */
+.container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+/* Section styling */
+section { padding: 48px 0; position: relative; }
+section.alt-bg { background: var(--light-bg); }
+.section-header { text-align: center; margin-bottom: 32px; }
+.section-header h2 { font-size: 24px; font-weight: 600; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.02em; }
+.section-header p { color: var(--text); font-size: 15px; max-width: 550px; margin: 0 auto; }
+
+/* Ways to Give - 3 column layout */
+.give-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.give-column {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; text-align: center;
+}
+.give-column h3 { font-size: 15px; font-weight: 600; margin: 12px 0 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+.give-column .icon { font-size: 28px; color: var(--teal); }
+.give-column ul { list-style: none; text-align: left; font-size: 13px; color: var(--text); }
+.give-column ul li { padding: 8px 0; border-bottom: 1px solid #F0F0F0; }
+.give-column ul li:last-child { border: none; }
+.give-column ul li i { color: var(--teal); margin-right: 8px; width: 16px; }
+
+/* Impact cards */
+.impact-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.impact-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; text-align: center;
+}
+.impact-card .number { font-size: 32px; font-weight: 700; color: var(--teal-dark); font-family: 'Montserrat', sans-serif; }
+.impact-card .label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+/* Tax advantages section */
+.tax-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.tax-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; position: relative;
+}
+.tax-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.tax-card p { font-size: 13px; color: var(--text); line-height: 1.6; }
+.tax-card .badge {
+  position: absolute; top: 12px; right: 12px; background: var(--teal-light); color: var(--teal-dark);
+  font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+}
+
+/* Legacy section */
+.legacy-banner {
+  background: var(--black-overlay);
+  color: #fff; border-radius: var(--radius); padding: 40px; text-align: center;
+}
+.legacy-banner h3 { font-size: 22px; margin-bottom: 12px; color: #fff; }
+.legacy-banner p { opacity: 0.85; font-size: 14px; max-width: 500px; margin: 0 auto 20px; }
+.btn-ghost-light {
+  display: inline-block; border: 2px solid var(--teal); color: var(--teal);
+  padding: 10px 28px; border-radius: 4px; font-family: 'Montserrat', sans-serif;
+  font-weight: 600; font-size: 13px; text-decoration: none; text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.btn-ghost-light:hover { background: var(--teal); color: #fff; }
+
+/* FAQ accordion */
+.faq-item { border-bottom: 1px solid var(--border); padding: 16px 0; }
+.faq-item summary {
+  font-family: 'Montserrat', sans-serif; font-weight: 500; color: var(--text-dark);
+  cursor: pointer; font-size: 14px;
+  list-style: none; display: flex; justify-content: space-between; align-items: center;
+}
+.faq-item summary::after { content: '+'; font-size: 20px; color: var(--teal); font-weight: 300; }
+.faq-item[open] summary::after { content: '\2212'; }
+.faq-item p { margin-top: 8px; font-size: 13px; color: var(--text); padding-left: 4px; }
+
+/* Designations */
+.designation-pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pill {
+  background: var(--teal-light); border: 1px solid #C8EDF7; border-radius: 20px;
+  padding: 8px 18px; font-size: 13px; color: var(--teal-dark); font-weight: 500;
+}
+
+/* Footer CTA */
+.footer-cta {
+  background: var(--light-bg); text-align: center; padding: 48px 24px;
+  border-top: 1px solid var(--border);
+}
+.footer-cta h3 { font-size: 22px; margin-bottom: 12px; }
+.footer-cta p { color: var(--text); font-size: 14px; margin-bottom: 20px; }
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .give-columns { grid-template-columns: 1fr; }
+  .impact-row { grid-template-columns: 1fr; }
+  .tax-grid { grid-template-columns: 1fr; }
+  .header-banner h1 { font-size: 28px; }
+}
+
+/* Wireframe document header */
+.doc-header {
+  background: #1A1A1A; color: #fff; padding: 16px 24px; text-align: center;
+  font-size: 12px; font-family: 'Montserrat', sans-serif;
+}
+.doc-header h2 { font-size: 16px; margin-bottom: 4px; font-weight: 600; }
+.doc-header .meta { opacity: 0.7; }
+.doc-header .brand-note {
+  display: inline-block; margin-top: 8px; background: rgba(18,176,223,0.2);
+  border: 1px solid var(--teal); border-radius: 4px; padding: 4px 12px;
+  font-size: 11px; color: var(--teal);
+}
+</style>
+</head>
+<body>
+
+<!-- Document Header -->
+<div class="doc-header">
+  <h2><i class="fa-solid fa-compass-drafting"></i> &nbsp;WIREFRAME: SLBC Giving Page Redesign</h2>
+  <div class="meta">Prepared for Generosity Task Force (Aug 23 meeting) &bull; v2.0 &bull; Jul 16, 2026</div>
+  <div class="brand-note"><i class="fa-solid fa-palette"></i> &nbsp;Using SLBC Brand: Teal #12B0DF &bull; Montserrat + Open Sans &bull; Ghost Buttons</div>
+</div>
+
+<!-- ========== SECTION 0: HERO / CTA BANNER ========== -->
+<div class="header-banner">
+  <h1>Give Generously</h1>
+  <p>Every gift, no matter the size, fuels our mission to share the love of Christ in Sugar Land and beyond.</p>
+  <a href="#" class="btn-solid"><i class="fa-solid fa-heart"></i> &nbsp;Give Online Now</a>
+</div>
+
+<div class="container">
+  <div class="section-note">
+    <strong>Design Note (Hero):</strong> Dark overlay banner mirrors SLBC's homepage hero style. Primary CTA links directly to PushPay. Brief "why" statement sets emotional context. Replaces the current 3-sentence page entirely.
+  </div>
+  <div class="section-note" style="background: #FDE8E8; border-left-color: #E53E3E;">
+    <strong>⛪ CONTENT NEEDED — Dr. Taylor Sandlin / Mark Wallin:</strong> Add 2-3 sentences of theological grounding for WHY Christians give (Scripture-based). Examples from other large churches: Malachi 3:10 (tithe), 2 Corinthians 9:7 (cheerful giver), James 1:17 (every good gift from above). This transforms the page from a nonprofit donation page into a worship-centered giving experience. Could live in the Hero, in Section 1 below, or as a standalone callout between them.
+  </div>
+</div>
+
+<!-- ========== SECTION 1: WHY GIVING MATTERS (Impact Cards) ========== -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <h2>Your Generosity at Work</h2>
+      <p>Sugar Land Baptist Church operates entirely through the generous gifts of our members and guests.</p>
+    </div>
+
+    <div class="impact-row">
+      <div class="impact-card">
+        <div class="number">100%</div>
+        <div class="label">of operations funded by giving</div>
+      </div>
+      <div class="impact-card">
+        <div class="number">$XX</div>
+        <div class="label">given to missions last year</div>
+      </div>
+      <div class="impact-card">
+        <div class="number">XX</div>
+        <div class="label">families served through outreach</div>
+      </div>
+    </div>
+
+    <div class="section-note" style="margin-top: 24px;">
+      <strong>Design Note (Section 1 — "Why Giving Matters"):</strong> Impact numbers from finance team replace placeholders. Could add a brief story or pastor quote below. Teal accent on numbers draws the eye.
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 2: WAYS TO GIVE (3-Column) ========== -->
+<section class="alt-bg">
+  <div class="container">
+    <div class="section-header">
+      <h2>Ways to Give</h2>
+      <p>Choose the giving method that works best for you.</p>
+    </div>
+
+    <div class="give-columns">
+      <!-- Column 1: Give Now -->
+      <div class="give-column">
+        <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Give Now</h3>
+        <ul>
+          <li><i class="fa-solid fa-credit-card"></i> Credit / Debit Card</li>
+          <li><i class="fa-solid fa-building-columns"></i> ACH Bank Transfer</li>
+          <li><i class="fa-brands fa-apple"></i> Apple Pay</li>
+          <li><i class="fa-solid fa-envelope"></i> Mail a Check</li>
+          <li><i class="fa-solid fa-box"></i> Offering Drop Box</li>
+          <li><i class="fa-brands fa-bitcoin"></i> Cryptocurrency</li>
+        </ul>
+      </div>
+
+      <!-- Column 2: Give Regularly -->
+      <div class="give-column">
+        <div class="icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+        <h3>Give Regularly</h3>
+        <ul>
+          <li><i class="fa-solid fa-calendar-check"></i> Recurring Online Gift</li>
+          <li><i class="fa-solid fa-clock"></i> Weekly, Bi-weekly, or Monthly</li>
+          <li><i class="fa-solid fa-sliders"></i> Adjust or cancel anytime</li>
+          <li><i class="fa-solid fa-bell"></i> Email receipts automatic</li>
+        </ul>
+        <p style="font-size: 12px; color: var(--text-muted); margin-top: 12px; font-style: italic;">
+          Set it and forget it. Consistent giving helps us plan and serve better.
+        </p>
+      </div>
+
+      <!-- Column 3: Plan a Gift -->
+      <div class="give-column">
+        <div class="icon"><i class="fa-solid fa-seedling"></i></div>
+        <h3>Plan a Legacy Gift</h3>
+        <ul>
+          <li><i class="fa-solid fa-chart-line"></i> Stocks &amp; Securities</li>
+          <li><i class="fa-solid fa-file-signature"></i> Bequests (Will)</li>
+          <li><i class="fa-solid fa-shield-halved"></i> Life Insurance Beneficiary</li>
+          <li><i class="fa-solid fa-landmark"></i> IRA / RMD Distributions</li>
+          <li><i class="fa-solid fa-hand-holding-dollar"></i> Donor-Advised Funds</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-note" style="margin-top: 24px;">
+      <strong>Design Note (Section 2 — "Ways to Give"):</strong> Three columns group simple to advanced (left to right). Each item can link to PushPay or an instructional anchor. Recurring giving emphasized in center column (monthly givers give 440% more). Crypto confirmed available via PushPay.
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 3: TAX-ADVANTAGED GIVING ========== -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <h2>Make Your Generosity Go Further</h2>
+      <p>These options can maximize your impact while providing tax benefits. You don't need to itemize to benefit from some of these.</p>
+    </div>
+
+    <div class="tax-grid">
+      <div class="tax-card">
+        <div class="badge">Popular</div>
+        <h4><i class="fa-solid fa-chart-line" style="color: var(--teal); margin-right: 6px;"></i> Appreciated Securities</h4>
+        <p>Donate stocks or mutual funds directly instead of selling first. You avoid capital gains tax AND receive a deduction for the full market value. A $10,000 stock with a $3,000 basis saves you ~$700 in capital gains taxes vs. selling and donating cash.</p>
+      </div>
+      <div class="tax-card">
+        <h4><i class="fa-solid fa-landmark" style="color: var(--teal); margin-right: 6px;"></i> IRA Required Minimum Distributions</h4>
+        <p>If you're 70&frac12;+, you can direct up to $105,000/year from your IRA directly to SLBC. It satisfies your RMD without increasing your taxable income. Often the most tax-efficient way to give.</p>
+      </div>
+      <div class="tax-card">
+        <h4><i class="fa-solid fa-hand-holding-dollar" style="color: var(--teal); margin-right: 6px;"></i> Donor-Advised Funds</h4>
+        <p>Already have a DAF (Fidelity Charitable, Schwab, etc.)? Recommend a grant to Sugar Land Baptist Church. Fast, simple, and your DAF handles the paperwork.</p>
+      </div>
+      <div class="tax-card">
+        <h4><i class="fa-brands fa-bitcoin" style="color: var(--teal); margin-right: 6px;"></i> Cryptocurrency</h4>
+        <p>Donate Bitcoin, Ethereum, or other crypto directly. Like stocks, donating appreciated crypto avoids capital gains and provides a deduction for fair market value.</p>
+      </div>
+    </div>
+
+    <div class="section-note" style="margin-top: 24px;">
+      <strong>Design Note (Section 3 — "Tax-Advantaged Giving"):</strong> Framed as "make your generosity go further" per Mark's request, not tax jargon. "Popular" badge on appreciated securities (most common for this demographic). Contact info for church finance team goes below cards for stock transfer instructions.
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 4: LEGACY / ESTATE PLANNING ========== -->
+<section class="alt-bg">
+  <div class="container">
+    <div class="legacy-banner">
+      <h3><i class="fa-solid fa-infinity"></i> &nbsp;Leave a Lasting Legacy</h3>
+      <p>Estate gifts ensure Sugar Land Baptist Church continues its mission for generations. Even a small percentage of your estate can create permanent impact.</p>
+      <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;">
+        <div style="text-align: center;">
+          <div style="font-size: 14px; opacity: 0.9;">Bequests</div>
+          <div style="font-size: 11px; opacity: 0.6;">Name SLBC in your will</div>
+        </div>
+        <div style="color: var(--teal); font-size: 20px;">&#8226;</div>
+        <div style="text-align: center;">
+          <div style="font-size: 14px; opacity: 0.9;">Beneficiary Designations</div>
+          <div style="font-size: 11px; opacity: 0.6;">Insurance or retirement accounts</div>
+        </div>
+        <div style="color: var(--teal); font-size: 20px;">&#8226;</div>
+        <div style="text-align: center;">
+          <div style="font-size: 14px; opacity: 0.9;">Charitable Trusts</div>
+          <div style="font-size: 11px; opacity: 0.6;">Income for you, gift for SLBC</div>
+        </div>
+      </div>
+      <a href="#" class="btn-ghost-light">Learn About Legacy Giving</a>
+    </div>
+
+    <div class="section-note" style="margin-top: 24px;">
+      <strong>Design Note (Section 4 — "Estate Planning / Legacy Gifts"):</strong> Dark banner (matching SLBC header style) visually separates this as "advanced." Links to a dedicated sub-page with full instructions and sample bequest language. Warm tone throughout.
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 5: GIFT DESIGNATIONS ========== -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <h2>Direct Your Gift</h2>
+      <p>All undesignated gifts support our general operating fund. You may also designate toward specific needs.</p>
+    </div>
+
+    <div class="designation-pills">
+      <span class="pill"><i class="fa-solid fa-church" style="margin-right: 6px;"></i> General Budget</span>
+      <span class="pill"><i class="fa-solid fa-globe" style="margin-right: 6px;"></i> Missions</span>
+      <span class="pill"><i class="fa-solid fa-building" style="margin-right: 6px;"></i> Building Tomorrow Together</span>
+      <span class="pill"><i class="fa-solid fa-hand-holding-heart" style="margin-right: 6px;"></i> Benevolence</span>
+      <span class="pill"><i class="fa-solid fa-children" style="margin-right: 6px;"></i> Children's Ministry</span>
+      <span class="pill"><i class="fa-solid fa-music" style="margin-right: 6px;"></i> Worship &amp; Music</span>
+      <span class="pill"><i class="fa-solid fa-graduation-cap" style="margin-right: 6px;"></i> Youth / Students</span>
+      <span class="pill"><i class="fa-solid fa-star" style="margin-right: 6px;"></i> Special Campaigns</span>
+    </div>
+
+    <p style="text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 16px;">
+      Select your designation when you give online, or write it in the memo line of your check.
+    </p>
+
+    <div class="section-note" style="margin-top: 24px;">
+      <strong>Design Note (Section 5 — "Gift Designations"):</strong> First 4 pills match the designations already on the current live site (General Budget, Missions, Building Tomorrow Together, Benevolence). Additional designations TBD with finance team. Teal pill style is brand-consistent.
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTION 6: FAQ ========== -->
+<section class="alt-bg">
+  <div class="container">
+    <div class="section-header">
+      <h2>Common Questions</h2>
+    </div>
+
+    <details class="faq-item">
+      <summary>Is my gift tax-deductible?</summary>
+      <p>Yes. Sugar Land Baptist Church is a 501(c)(3) nonprofit organization. All gifts are tax-deductible to the extent allowed by law. You'll receive an annual giving statement each January for your records.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do I set up recurring giving?</summary>
+      <p>Click "Give Online Now," create a PushPay account, and select "Recurring" during checkout. You can choose weekly, bi-weekly, or monthly. Adjust or cancel anytime from your PushPay account.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do I transfer stock to SLBC?</summary>
+      <p>Contact Kary Gutierrez, our Business Administrator, at 281.275.6513 for DTC transfer instructions and our brokerage account details. Most transfers complete in 3-5 business days.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I give cryptocurrency?</summary>
+      <p>Yes! Our PushPay integration accepts Bitcoin, Ethereum, and other major cryptocurrencies. Select "Crypto" as your payment method when giving online.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>Where do I mail a check?</summary>
+      <p>Sugar Land Baptist Church<br>16755 Southwest Freeway<br>Sugar Land, TX 77479<br><br>Make checks payable to "Sugar Land Baptist Church." Include your desired designation in the memo line.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How can I get a copy of my giving history?</summary>
+      <p>Log into your PushPay account to view your full giving history anytime. Annual statements are also mailed each January. Contact the church office if you need assistance.</p>
+    </details>
+
+    <details class="faq-item">
+      <summary>How do I stop receiving mailing envelopes?</summary>
+      <p>Contact Kary Gutierrez at 281.275.6513. Many members switch to online-only giving and no longer need physical envelopes.</p>
+    </details>
+
+    <div class="section-note" style="margin-top: 24px;">
+      <strong>Design Note (Section 6 — "FAQ"):</strong> Accordion keeps page clean. Stock transfer and envelope questions address real member inquiries (envelope question is literally on the current page). Expand based on actual questions from Kary/finance team.
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER CTA (REPEAT) ========== -->
+<div class="footer-cta">
+  <h3>Ready to Give?</h3>
+  <p>Thank you for your generosity. Every gift makes a difference.</p>
+  <a href="#" class="btn-solid"><i class="fa-solid fa-heart"></i> &nbsp;Give Online Now</a>
+  <p style="margin-top: 16px; font-size: 12px; color: var(--text-muted);">
+    Questions? Contact Kary Gutierrez, Business Administrator &bull; <strong>281.275.6513</strong>
+  </p>
+
+  <div class="section-note" style="max-width: 600px; margin: 24px auto 0;">
+    <strong>Design Note (Footer):</strong> Repeat CTA at bottom for high-intent readers. Contact matches what's currently live (Kary Gutierrez). All roads lead to PushPay.
+  </div>
+</div>
+
+<!-- ========== IMPLEMENTATION NOTES ========== -->
+<section style="background: #1A1A1A; color: #fff; padding: 40px 24px;">
+  <div class="container">
+    <h2 style="color: var(--teal); font-size: 18px; margin-bottom: 16px; font-family: 'Montserrat', sans-serif;"><i class="fa-solid fa-wrench"></i> &nbsp;Implementation Notes (Internal Only)</h2>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 13px;">
+      <div>
+        <h4 style="color: var(--teal); margin-bottom: 8px; font-family: 'Montserrat', sans-serif;">Platform &amp; Build</h4>
+        <ul style="list-style: disc; padding-left: 20px; color: #B0B0B0; line-height: 2;">
+          <li>WordPress + Divi v4.27.7 (existing, no new plugins needed)</li>
+          <li>3-column = Divi Row with 3 columns</li>
+          <li>FAQ = Divi Toggle/Accordion module</li>
+          <li>Impact cards = Divi Number Counter + Blurb module</li>
+          <li>Legacy banner = Divi Fullwidth Header or Section with dark BG</li>
+          <li>Designation pills = Divi Button modules or custom CSS on Blurbs</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color: var(--teal); margin-bottom: 8px; font-family: 'Montserrat', sans-serif;">PushPay Integration</h4>
+        <ul style="list-style: disc; padding-left: 20px; color: #B0B0B0; line-height: 2;">
+          <li>"Give Online Now" links to existing PushPay URL</li>
+          <li>Verify with Kary: crypto, Apple Pay, ACH all active?</li>
+          <li>Fund designations must match PushPay fund list exactly</li>
+          <li>Recurring option built into PushPay flow (no custom work)</li>
+          <li>Current URL on site: pushpay.com/g/sugarlandbaptist (verify)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color: var(--teal); margin-bottom: 8px; font-family: 'Montserrat', sans-serif;">Content Needed from Team</h4>
+        <ul style="list-style: disc; padding-left: 20px; color: #B0B0B0; line-height: 2;">
+          <li>Actual impact numbers (missions $, families served)</li>
+          <li>Stock transfer brokerage details (DTC #, account #)</li>
+          <li>Confirm mailing address is still 16755 Southwest Fwy</li>
+          <li>Confirm all PushPay capabilities (crypto, Apple Pay)</li>
+          <li>Approved designation fund list (may differ from PushPay)</li>
+          <li>Legacy giving contact (Kary or someone else?)</li>
+          <li>Brief "Why Giving Matters" quote from pastor (optional)</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color: var(--teal); margin-bottom: 8px; font-family: 'Montserrat', sans-serif;">Brand Compliance</h4>
+        <ul style="list-style: disc; padding-left: 20px; color: #B0B0B0; line-height: 2;">
+          <li>Primary: <span style="color: var(--teal);">&#9632;</span> Teal #12B0DF</li>
+          <li>Dark accent: <span style="color: var(--teal-dark);">&#9632;</span> #038AA8</li>
+          <li>Headings: Montserrat (already in Divi theme)</li>
+          <li>Body: Open Sans (already in Divi theme)</li>
+          <li>Buttons: Ghost (outline) style per site convention</li>
+          <li>Dark sections: rgba(0,0,0,0.78) overlay (matches header)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px; padding: 16px; background: #111; border-radius: 8px; font-size: 12px; color: #888;">
+      <strong style="color: #fff;">Timeline:</strong> Wireframe approved (Aug 23 meeting) &rarr; Content gathered (Aug-Sep) &rarr; Build in Divi (Sep) &rarr; Review with Mark + Candace &rarr; Go live
+    </div>
+  </div>
+</section>
+
+</body></html>
